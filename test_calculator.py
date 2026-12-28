@@ -1,4 +1,4 @@
-from calculator import add , subtract , get_app_env , get_app_env
+from calculator import add, get_app_env, subtract
 
 
 def test_api_key_env():
