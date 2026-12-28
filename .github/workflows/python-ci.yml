@@ -48,7 +48,7 @@ jobs:
       - name: Run lint
         run: ruff check .
 
-    build:
+  build:
       needs: [test , lint ]
       runs-on: ubuntu-latest
 
