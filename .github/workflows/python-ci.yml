@@ -1,3 +1,4 @@
+
 name: Python CI
 
 on:
@@ -8,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     env:
       APP_ENV: testing
       MY_API_KEY: ${{ secrets.MY_API_KEY }}
@@ -15,6 +17,7 @@ jobs:
     steps:
       - name: Check code
         uses: actions/checkout@v4
+
       - name: Set up python
         uses: actions/setup-python@v5
         with:
