@@ -56,5 +56,5 @@ jobs:
         - name: Checkout
           uses: actions/checkout@v4
 
-        - name: Build confirmation
-          run: echo "All checks passed. Ready for Docker build!"
+        - name: Build Docker image
+          run: docker build -t calculate-app:${{ github.sha}} .
