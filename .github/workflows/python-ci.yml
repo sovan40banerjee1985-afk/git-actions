@@ -52,9 +52,34 @@ jobs:
       needs: [test , lint ]
       runs-on: ubuntu-latest
 
+      permissions:
+        contents: read
+        packages: write
+
       steps:
-        - name: Checkout
+        - name: Checkout code
           uses: actions/checkout@v4
 
         - name: Build Docker image
-          run: docker build -t calculate-app:${{ github.sha}} .
+          env:
+            IMAGE_NAME: ghcr.io/${{ github.repository }}
+          run: |
+            IMAGE_NAME="${IMAGE_NAME,,}"
+            
+            docker build \ 
+                -t "$IMAGE_NAME: $GITHUB_SHA" \ 
+                -t "$IMAGE_NAME:latest" .
+        - name: LOGIN to GHCR
+          if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+          run: |
+            echo "$
+            {{ secrets.GITHUB_TOKEN }} " | docker login ghct.io \ 
+              -u "${{ github.actor }}" \ --password-stdin 
+            - name: Push Docker image
+            if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+            env: 
+              IMAGE_NAME: ghcr.io/${{ github.repository }}
+            run: | 
+              IMAGE_NAME="${IMAGE_NAME,,}"
+              docker push "$IMAGE_NAME: $GITHUB_SHA"
+              docker push"$IMAGE_NAME:latest"
