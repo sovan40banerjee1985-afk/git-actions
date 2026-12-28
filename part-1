@@ -1,0 +1,58 @@
+look like this something
+
+name: Hello World
+
+on:
+    workflow_dispatch:                       // this one is github event
+
+jobs:
+    say-hello-inline-bash:
+      runs-on: ubuntu-24.04
+      steps:
+      - run: echo "hello world"
+
+
+main is workflow inside that we can have multiple jobs and multiple jobs could have multiple steps
+
+Triggering Events:
+
+Almost any github event can trigger a workflow
+
+# Trigger manually
+# Push to branch
+# Create / update Pull request
+# Cron Schedule
+# MANY more
+
+
+showing some structure
+
+
+name: Triggering Events
+
+on:
+  push:
+    branches:
+     - "example-branch/*"
+
+pull_request:
+    types:
+        - opened
+        - synchronize
+        - reopened
+    paths:
+     - ""
+     - ""
+schedule:
+    - cron: :"0 0 * * *"             // running this cron at the midnight
+
+workflow_dispatch:
+
+jobs:
+  echo-event:
+    runs-on: ubuntu-24.04
+    steps:
+       - name: Dump full event JSON
+       run: |
+            echo "=== $GITHUB_EVENT_NAME payload ==="
+            cat "$GITHUB_EVENT_PATH"
